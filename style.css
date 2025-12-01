@@ -1,0 +1,68 @@
+:root{
+  --bg-1: #f7f3ff;
+  --bg-2: #fff7f3;
+  --card: rgba(255,255,255,0.6);
+  --glass: rgba(255,255,255,0.12);
+  --muted: #7b7b8a;
+  --accent: linear-gradient(135deg,#a78bfa,#fb7185);
+  --accent-solid: #a78bfa;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(10,12,20,0.12);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(160deg,var(--bg-1),var(--bg-2));-webkit-font-smoothing:antialiased}
+.app{max-width:1100px;margin:32px auto;padding:20px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ffd6e0,#c7b8ff);font-size:22px;box-shadow:var(--shadow)}
+.brand h1{margin:0;font-size:18px}
+.tag{margin:0;font-size:12px;color:var(--muted)}
+
+.panel{display:grid;grid-template-columns:420px 1fr;gap:20px;align-items:start}
+.form, .reviews{background:var(--card);backdrop-filter:blur(8px);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.35)}
+
+.form h2, .reviews h2{margin:0 0 12px 0}
+.field{display:block;margin-bottom:12px}
+.label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type="text"], textarea{
+  width:100%;padding:12px;border-radius:10px;border:0;background:rgba(255,255,255,0.9);outline:none;font-size:14px;
+  box-shadow:inset 0 1px 0 rgba(10,10,10,0.02);
+}
+textarea{resize:vertical;min-height:90px}
+.actions{display:flex;gap:10px;margin-top:8px}
+.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+.btn.primary{background:var(--accent-solid);color:white;box-shadow:0 6px 18px rgba(167,139,250,0.18)}
+
+.star-input{display:flex;gap:6px}
+.star{background:transparent;border:0;font-size:20px;cursor:pointer;padding:6px;border-radius:8px;transition:transform .12s, color .12s}
+.star:hover{transform:scale(1.05)}
+.star.active{color:#ffb020;transform:translateY(-2px) scale(1.08)}
+
+.reviews-list{display:flex;flex-direction:column;gap:12px;max-height:52vh;overflow:auto;padding-right:8px}
+.review-card{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.82));box-shadow:0 6px 22px rgba(12,12,30,0.04);border:1px solid rgba(10,10,30,0.03)}
+.avatar{
+  min-width:56px;width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:white;
+  background:linear-gradient(135deg,#f97316,#ef4444);
+}
+.card-body{flex:1}
+.user-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.user-name{font-weight:700}
+.time{font-size:12px;color:var(--muted)}
+.stars{font-size:14px;color:#ffb020;margin-top:8px}
+.comment{margin-top:8px;color:#333;font-size:14px}
+.card-actions{display:flex;gap:8px;margin-top:10px}
+.small-btn{padding:6px 8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);background:transparent;font-weight:600;cursor:pointer}
+
+.empty{padding:16px;text-align:center;color:var(--muted);margin-top:10px}
+
+.footer{text-align:center;margin-top:16px;color:var(--muted);font-size:13px}
+
+@media (max-width:920px){
+  .panel{grid-template-columns:1fr;align-items:stretch}
+  .form{order:1}
+  .reviews{order:2}
+}

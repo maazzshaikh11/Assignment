@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aesthetic Review Board</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">⭐</div>
+        <div>
+          <h1>ReviewBoard</h1>
+          <p class="tag">Honest vibes • Stored locally</p>
+        </div>
+      </div>
+      <button id="clearAll" class="btn ghost">Clear all</button>
+    </header>
+
+    <section class="panel">
+      <form id="review-form" class="form" autocomplete="off">
+        <h2>Add a review</h2>
+
+        <label class="field">
+          <span class="label">Your name</span>
+          <input id="username" name="username" type="text" placeholder="Maaz / Anonymous" required>
+        </label>
+
+        <label class="field">
+          <span class="label">Rating</span>
+          <div class="star-input" id="star-input" aria-label="rating">
+            <button type="button" data-value="1" class="star">☆</button>
+            <button type="button" data-value="2" class="star">☆</button>
+            <button type="button" data-value="3" class="star">☆</button>
+            <button type="button" data-value="4" class="star">☆</button>
+            <button type="button" data-value="5" class="star">☆</button>
+          </div>
+          <input type="hidden" id="rating" name="rating" required>
+        </label>
+
+        <label class="field">
+          <span class="label">Comment</span>
+          <textarea id="comment" name="comment" placeholder="Share a few words..." rows="4" required></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Post review</button>
+          <button type="reset" class="btn ghost">Reset</button>
+        </div>
+      </form>
+
+      <aside class="reviews">
+        <h2>Reviews</h2>
+        <div id="review-box" class="reviews-list" aria-live="polite"></div>
+        <div id="empty" class="empty">No reviews yet — be the first ✨</div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <small>Reviews saved locally in your browser • No servers</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
